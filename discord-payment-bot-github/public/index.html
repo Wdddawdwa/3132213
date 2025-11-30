@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wochenzahlungen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-container">
+        <div class="login-box">
+            <h1>🔐 Login</h1>
+            <form id="loginForm">
+                <input type="text" id="username" placeholder="Benutzername" required>
+                <input type="password" id="password" placeholder="Passwort" required>
+                <button type="submit">Anmelden</button>
+            </form>
+            <div id="loginError" class="error"></div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" style="display: none;">
+        <div class="header">
+            <h1>Wochenzahlungen</h1>
+            <button id="logoutBtn" class="logout-btn">Abmelden</button>
+        </div>
+
+        <!-- Week Selector -->
+        <div class="week-selector">
+            <label for="weekSelect">📅 Woche auswählen:</label>
+            <select id="weekSelect"></select>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-container">
+            <div class="stat-box">
+                <div class="stat-label">Gesamt</div>
+                <div class="stat-value" id="totalCount">0</div>
+            </div>
+            <div class="stat-box paid">
+                <div class="stat-label">Bezahlt</div>
+                <div class="stat-value" id="paidCount">0</div>
+            </div>
+            <div class="stat-box unpaid">
+                <div class="stat-label">Nicht bezahlt</div>
+                <div class="stat-value" id="unpaidCount">0</div>
+            </div>
+        </div>
+
+        <!-- Payment Table -->
+        <div class="table-container">
+            <h2>Mitglieder & Zahlstatus</h2>
+            <table id="paymentTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Woche</th>
+                        <th>Datum</th>
+                        <th>Status</th>
+                        <th>Notiz</th>
+                        <th>Aktionen</th>
+                    </tr>
+                </thead>
+                <tbody id="paymentTableBody">
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Note Modal -->
+        <div id="noteModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Notiz hinzufügen</h2>
+                <textarea id="noteText" rows="4" placeholder="Notiz eingeben..."></textarea>
+                <button id="saveNoteBtn">Speichern</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Letzte Aktualisierung: <span id="lastUpdate"></span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
